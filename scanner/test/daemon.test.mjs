@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createWalletClient, http, keccak256, getAddress } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { foundry } from 'viem/chains';
-import { runOnce, loadState, MAX_RETRIES } from '../src/daemon.mjs';
+import { runOnce, loadState, MAX_RETRIES, PENDING_RECHECK_MAX } from '../src/daemon.mjs';
 import { attest, reportURI, readEntry, decide } from '../src/attest.mjs';
 import { scan } from '../src/scan.mjs';
 import {
@@ -212,6 +212,35 @@ test('F-05: a pending token whose code appears without a Sync is picked up by th
   const r = await runOnce(runOpts(dir, start, { pendingRecheck: 0n }));
   assert.equal(r.attested.length, 1);
   assert.equal((await entryOf(l.predicted)).f.scanned, true);
+});
+
+test('a large never-funded pending set costs one Sync query per window and a bounded re-check', async () => {
+  const dir = tmp();
+  const token = await deployToken(env, 'CleanToken');
+  const fake = (i, tag) => getAddress(`0x${tag}${i.toString(16).padStart(38, '0')}`);
+  const at = { since: '0', checkedAt: '0', callers: [] };
+  // 300 pairs that never get liquidity (reserves unreadable or zero), plus one whose first Sync is in this window
+  const pending = Array.from({ length: 300 }, (_, i) => ({ token: fake(i + 1, 'aa'), pair: fake(i + 1, 'bb'), reason: 'no-liquidity', ...at }));
+  const pairAddress = getAddress((await listToken(env, infra, token)).address);
+  // start at the mint block: PairCreated is behind the cursor, so only the Sync can surface this pair
+  const start = await env.pub.getBlockNumber({ cacheTime: 0 });
+  pending.push({ token: getAddress(token.address), pair: pairAddress, reason: 'no-liquidity', ...at, checkedAt: '999999999' });
+  writeFileSync(path.join(dir, 's.json'), JSON.stringify({ cursor: start.toString(), retry: [], pending }));
+  let syncQueries = 0;
+  const checked = new Set();
+  const client = new Proxy(env.pub, {
+    get(t, k) {
+      if (k === 'getLogs') return (a) => { if (a.event.name === 'Sync') syncQueries++; return t.getLogs(a); };
+      if (k === 'getCode') return (a) => { checked.add(getAddress(a.address)); return t.getCode(a); };
+      return t[k];
+    },
+  });
+  const r = await runOnce({ ...runOpts(dir, start), client, pendingRecheck: 0n });
+  const windows = Math.ceil(Number(r.next - start) / 100);
+  assert.equal(syncQueries, windows);
+  assert.equal(pending.slice(0, 300).filter((p) => checked.has(p.token)).length, PENDING_RECHECK_MAX);
+  assert.ok(r.attested.some((x) => x.token === getAddress(token.address)), 'the funded pair is still found by its Sync');
+  assert.equal(r.state.pending.length, 300);
 });
 
 test('daemon with FORK_RPC: the simulation verdict (F-02 transferFrom trap) is attested', async () => {

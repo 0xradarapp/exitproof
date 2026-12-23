@@ -19,7 +19,7 @@ blocks). For every new token it does four things:
 4. calls `RiskRegistry.attest(token, codehash, flags, reportURI)` and writes `scanner/reports/<token>.json`.
 
 A token whose pair exists before it has code or liquidity is kept pending and scanned at its first liquidity (its
-pair's `Sync`, or a re-check every 600 blocks); it is never dropped. A simulation or scan that keeps failing is
+pair's `Sync`; tokens without code are also re-checked every 600 blocks); it is never dropped. A simulation or scan that keeps failing is
 attested fail-closed. Progress is kept in `scanner/state/daemon.json`, so a restart resumes where it stopped.
 
 What the attestations are for: the default mode, permissive, is the on-chain exit proof and does not use the

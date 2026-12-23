@@ -5,7 +5,11 @@
 // Coverage (F-05): a token is never dropped.
 //  - No code yet (PotatoFactory.createPair accepts any address) or no liquidity yet => the token goes to the
 //    `pending` set. It is re-checked when its pair emits Sync (first Mint / Sync = the moment it becomes tradeable)
-//    and directly every PENDING_RECHECK_BLOCKS blocks, and scanned then (at the launch configuration).
+//    and scanned then (at the launch configuration). A `no-code` entry is also re-checked directly every
+//    PENDING_RECHECK_BLOCKS blocks, because code can appear without a Sync. A `no-liquidity` entry cannot become
+//    tradeable without a Sync, so its direct re-check is only a safety net: the PENDING_RECHECK_MAX oldest per pass.
+//  - Launchpads create thousands of pairs that are never funded, so the pending set is large: the Sync logs of a
+//    window are read once for all pairs and matched locally, never per pending pair.
 //  - A scan or simulation that keeps failing is retried (state `retry`); after MAX_RETRIES it is attested fail-closed
 //    (simulate-gave-up: ownerCanTrap; scan-gave-up: every flag) instead of being dropped.
 // Re-attestation (per token): when the codehash changed, or any flag rises, or the entry is from an older scanner
@@ -30,6 +34,7 @@ export const BASE_TOKENS = Object.freeze([
 export const MAX_WINDOW = 100n;
 export const MAX_RETRIES = 5;
 export const PENDING_RECHECK_BLOCKS = 600n;
+export const PENDING_RECHECK_MAX = 25;
 
 const PAIR_CREATED = parseAbiItem(
   'event PairCreated(address indexed token0, address indexed token1, address pair, uint256)',
@@ -209,8 +214,14 @@ export async function runOnce({
     persist();
   }
 
-  // pending entries not seen in a Sync for a while are re-checked directly (code may have appeared)
-  const stale = state.pending.filter((p) => head - BigInt(p.checkedAt) >= pendingRecheck);
+  // pending entries not seen in a Sync for a while are re-checked directly: every no-code one (code may have
+  // appeared), and the oldest few of the others
+  const due = state.pending.filter((p) => head - BigInt(p.checkedAt) >= pendingRecheck);
+  const stale = [
+    ...due.filter((p) => p.reason === 'no-code'),
+    ...due.filter((p) => p.reason !== 'no-code').sort((a, b) => Number(a.checkedAt) - Number(b.checkedAt))
+      .slice(0, PENDING_RECHECK_MAX),
+  ];
   if (stale.length) {
     if (forkRpc && forkUpstream) await resetFork(forkRpc, forkUpstream, head);
     for (const p of stale) await handle(p.token, p.pair, head, { callers: p.callers ?? [] });
@@ -220,11 +231,13 @@ export async function runOnce({
   for (let from = state.cursor; from <= head; from += window) {
     const to = from + window - 1n > head ? head : from + window - 1n;
     const logs = await client.getLogs({ address: factory, event: PAIR_CREATED, fromBlock: from, toBlock: to });
-    const pendingPairs = [...new Set(state.pending.map((p) => getAddress(p.pair)))];
+    const pendingPairs = new Set(state.pending.map((p) => getAddress(p.pair)));
     const synced = new Set();
-    for (let i = 0; i < pendingPairs.length; i += 50) {
-      const sl = await client.getLogs({ address: pendingPairs.slice(i, i + 50), event: SYNC, fromBlock: from, toBlock: to });
-      for (const l of sl) synced.add(getAddress(l.address));
+    if (pendingPairs.size) {
+      for (const l of await client.getLogs({ event: SYNC, fromBlock: from, toBlock: to })) {
+        const pair = getAddress(l.address);
+        if (pendingPairs.has(pair)) synced.add(pair);
+      }
     }
     // An anvil fork is pinned to its fork block: re-pin it to this window's end so the new pairs exist there.
     if (forkRpc && forkUpstream && (logs.length || synced.size)) await resetFork(forkRpc, forkUpstream, to);
