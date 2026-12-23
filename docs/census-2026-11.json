@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "type": "meta",
+    "version": 1,
+    "block": "76875879",
+    "blockTimestamp": 1795644915,
+    "blockTime": "2026-11-25T22:15:15.000Z",
+    "chainId": 196,
+    "upstream": "https://rpc.xlayer.tech",
+    "factory": "0x630DB8E822805c82Ca40a54daE02dd5aC31f7fcF",
+    "wokb": "0xe538905cf8410324e03A5A23C1c177a474D59b2b",
+    "N": 600,
+    "M": 200,
+    "seed": 196,
+    "prng": "mulberry32 partial Fisher-Yates",
+    "dustOkb": 0.01,
+    "amountInRule": "min(0.001 OKB, 1% of WOKB reserve)",
+    "inspectMode": "permissive",
+    "scannerVersion": 5,
+    "startedAt": "2026-11-25T22:26:00.571Z",
+    "routerArtifact": {
+      "commit": "bf3588ef9165fd555ae99d76dd99ace8ef25c7fc",
+      "bytecodeKeccak": "0x55e89626314fb08fb3735f2a7750e60549e62955da305f85cb730b6d4562c513",
+      "reportFields": 6
+    },
+    "sample": {
+      "totalPairs": 27534,
+      "wokbPairs": 26996,
+      "nonWokbPairs": 538,
+      "livePairs": 953,
+      "liveWokbReserve": "28783304499598616890528",
+      "lastNWindow": 600,
+      "recentRange": [
+        3779,
+        27533
+      ],
+      "olderPool": 353,
+      "pickedRecent": 600,
+      "pickedOlder": 200,
+      "skipped": {
+        "dust": 26043,
+        "empty": 1356,
+        "noReserves": 0,
+        "dustInLastN": 562
+      }
+    }
+  },
+  "runs": [
+    {
+      "type": "run",
+      "at": "2026-11-25T22:26:00.573Z",
+      "forkHead": "76875887",
+      "stack": {
+        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+        "circuitId": "1",
+        "registry": "0xF6168876932289D073567f347121A267095f3DD6",
+        "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
+        "verified": {
+          "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
+          "evals": "2048/2048",
+          "at": "2026-11-25T22:20:57.133Z"
+        }
+      }
+    },
+    {
+      "type": "run",
+      "at": "2026-11-25T23:33:34.916Z",
+      "forkHead": "76875887",
+      "stack": {
+        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+        "circuitId": "1",
+        "registry": "0xF6168876932289D073567f347121A267095f3DD6",
+        "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
+        "verified": {
+          "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
+          "evals": "2048/2048",
+          "at": "2026-11-25T23:33:24.117Z"
+        }
+      }
+    },
+    {
+      "type": "run",
+      "at": "2026-11-26T01:04:07.318Z",
+      "forkHead": "76875887",
+      "stack": {
+        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+        "circuitId": "1",
+        "registry": "0xF6168876932289D073567f347121A267095f3DD6",
+        "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
+        "verified": {
+          "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
+          "evals": "2048/2048",
+          "at": "2026-11-26T01:03:57.356Z"
+        }
+      }
+    }
+  ],
+  "done": {
+    "type": "done",
+    "at": "2026-11-26T01:10:18.191Z",
+    "seconds": 387,
+    "processed": 0,
+    "stats": {
+      "report": 0,
+      "revert": 0,
+      "error": 0
+    },
+    "proxy": {
+      "requests": 1832,
+      "retries": 3,
+      "refused": 1
+    }
+  },
+  "summary": {
+    "sampled": 800,
+    "measured": 740,
+    "cannotBuy": 60,
+    "errors": 0,
+    "classified": 800,
+    "skipped": {
+      "dust": 26043,
+      "empty": 1356,
+      "noReserves": 0,
+      "dustInLastN": 562
+    },
+    "scannerVersions": [
+      10
+    ],
+    "counts": {
+      "cannotSell": 49,
+      "sellTaxHigh": 38,
+      "buyTaxHigh": 35,
+      "sellTaxAny": 117,
+      "buyTaxAny": 124,
+      "ownerActive": 654,
+      "ownerGetter": 313,
+      "dangerSetter": 588,
+      "dangerousOwnerSwitches": 588,
+      "listedDangerousSelector": 281,
+      "upgradeable": 7,
+      "unknownSelectorPrivileged": 654,
+      "privileged": 654,
+      "circuitMismatch": 0
+    },
+    "percent": {
+      "cannotSell": 6.6,
+      "sellTaxHigh": 5.1,
+      "buyTaxHigh": 4.7,
+      "sellTaxAny": 15.8,
+      "buyTaxAny": 16.8,
+      "ownerActive": 88.4,
+      "ownerGetter": 42.3,
+      "dangerSetter": 79.5,
+      "dangerousOwnerSwitches": 79.5,
+      "listedDangerousSelector": 38,
+      "upgradeable": 0.9,
+      "unknownSelectorPrivileged": 88.4,
+      "privileged": 88.4,
+      "circuitMismatch": 0
+    },
+    "eoa": {
+      "cannotSellChecked": 49,
+      "cannotSellEoaAlsoFails": 44,
+      "cannotSellEoaSells": 4,
+      "cannotSellEoaCannotBuy": 1,
+      "cannotBuyChecked": 58,
+      "cannotBuyEoaAlsoFails": 58,
+      "cannotBuyEoaBuys": 0,
+      "cannotBuyEoaBuysCannotSell": 0
+    },
+    "allowed": {
+      "permissive": 648,
+      "balanced": 152,
+      "strict": 86
+    },
+    "allowedPct": {
+      "permissive": 87.6,
+      "balanced": 20.5,
+      "strict": 11.6
+    },
+    "unscannedAllowedPct": {
+      "permissive": 87.6,
+      "balanced": 45.3,
+      "strict": 0
+    },
+    "reasons": {
+      "permissive": {
+        "0": 648,
+        "1": 49,
+        "2": 38,
+        "3": 5,
+        "cannotBuy": 60
+      },
+      "balanced": {
+        "0": 152,
+        "1": 49,
+        "2": 38,
+        "3": 5,
+        "4": 5,
+        "5": 491,
+        "cannotBuy": 60
+      },
+      "strict": {
+        "0": 86,
+        "1": 49,
+        "2": 117,
+        "3": 24,
+        "4": 4,
+        "5": 394,
+        "7": 66,
+        "cannotBuy": 60
+      }
+    },
+    "cannotBuyErrors": {
+      "SwapFailed": 58,
+      "TooLittle": 2
+    },
+    "honeypotLike": 92,
+    "honeypotLikePct": 12.4,
+    "cannotBuyPct": 7.5,
+    "byGroup": {
+      "recent": {
+        "measured": 547,
+        "cannotBuy": 53,
+        "cannotSellPct": 7.7,
+        "cannotBuyPct": 8.8,
+        "permissiveBlockedPct": 14.3,
+        "allowedPct": {
+          "permissive": 85.7,
+          "balanced": 25.6,
+          "strict": 14.4
+        }
+      },
+      "older": {
+        "measured": 193,
+        "cannotBuy": 7,
+        "cannotSellPct": 3.6,
+        "cannotBuyPct": 3.5,
+        "permissiveBlockedPct": 7.3,
+        "allowedPct": {
+          "permissive": 92.7,
+          "balanced": 6.2,
+          "strict": 3.6
+        }
+      }
+    },
+    "notable": [
+      {
+        "token": "0xFF0c811f0354E6cea151749CEFBe33aFa5E6929b",
+        "pair": "0xB5CB97252ADCc487b4AB10F961E11CB79c028d41",
+        "symbol": "XOSK",
+        "group": "recent",
+        "pairIndex": 22688,
+        "liquidityOkb": 29.4058,
+        "facts": 174,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax 5-15%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "excludeFromFees(address,bool)"
+        ]
+      },
+      {
+        "token": "0x903358FAf7c6304AFbD560e9E29b12Ab1b8fddC5",
+        "pair": "0x81E5Ecb20522ffba19680eF4F866121F29C86442",
+        "symbol": "DOG",
+        "group": "recent",
+        "pairIndex": 6277,
+        "liquidityOkb": 21.0633,
+        "facts": 166,
+        "eoa": "EOA buys and sells",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setUniswapV2Pair(address)",
+          "includeInFee(address)"
+        ]
+      },
+      {
+        "token": "0x6992f5D4c23299F1EE588B91cce555294De007a9",
+        "pair": "0x524E680d10614608FE45FBf67c0F28a9b7a9C689",
+        "symbol": "GOUT",
+        "group": "recent",
+        "pairIndex": 5245,
+        "liquidityOkb": 5.0002,
+        "facts": 190,
+        "eoa": "EOA buys and sells",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setMaxWalletAmount(uint256)",
+          "setMarketingFee(uint256)",
+          "excludeFromFees(address,bool)",
+          "setSwapAndLiquifyEnabled(bool)"
+        ]
+      },
+      {
+        "token": "0x7d03e6016836424A8c3A58F914c6CEd868A27520",
+        "pair": "0xC30b98a832101d1461FA8878394323eE96492FC0",
+        "symbol": "BabyDogShit",
+        "group": "recent",
+        "pairIndex": 6254,
+        "liquidityOkb": 1.7653,
+        "facts": 166,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0x17ABA978dB7c2dF43384d28Af3d5Dac02dEB257c",
+        "pair": "0x4D72e70707D0fd8cC222adA080F8Bedb99Cf6A80",
+        "symbol": "SH",
+        "group": "recent",
+        "pairIndex": 20066,
+        "liquidityOkb": 1.1225,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xD7B7B426A4d154B2Cd41C29872cEd213C8098e11",
+        "pair": "0x9D16713B31386EeC307d9837a8e5C5b8D7f0F902",
+        "symbol": "DOGSHIT",
+        "group": "recent",
+        "pairIndex": 5999,
+        "liquidityOkb": 0.9767,
+        "facts": 174,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax 5-15%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setSwapAndLiquifyEnabled(bool)"
+        ]
+      },
+      {
+        "token": "0xf19471Fe0599aB94ee3F71137267a342f22C3C91",
+        "pair": "0x4A919c19BA4Be5fF1C8D0E486DB342bA49d23736",
+        "symbol": "W25",
+        "group": "recent",
+        "pairIndex": 20864,
+        "liquidityOkb": 0.6413,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0x8De0f22a2E586EC35dcf9C6D763Bd01aD8E4a4F9",
+        "pair": "0xC2e7bf6c751DDadcAf61053f36A297d9Bec6fb92",
+        "symbol": "TESTSH",
+        "group": "recent",
+        "pairIndex": 19729,
+        "liquidityOkb": 0.3669,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0x0efc71Dae79DCA1a433f4f14DA094aa21060e57F",
+        "pair": "0xd686BEc4319F1036140e804E875057A5add60561",
+        "symbol": "SHIT",
+        "group": "recent",
+        "pairIndex": 4804,
+        "liquidityOkb": 0.2589,
+        "facts": 182,
+        "eoa": "EOA buys and sells",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax 15-50%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setIsFeeExempt(address,bool)"
+        ]
+      },
+      {
+        "token": "0xF79D3f032a786083B5684699E43c9deC9AC229c5",
+        "pair": "0x901280c742235C01EbD63B8fE615f50Ade6a485A",
+        "symbol": "l14",
+        "group": "recent",
+        "pairIndex": 25736,
+        "liquidityOkb": 0.1956,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0xF4B7cCd63Af9f5382541B62AD77C6E8a4bf48901",
+        "pair": "0x613827b4e6BA5ea3097f0F6d467Cc3FcaCD13bE9",
+        "symbol": "l11",
+        "group": "recent",
+        "pairIndex": 25724,
+        "liquidityOkb": 0.1619,
+        "facts": 166,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0xfDd1f2103f566fc4aAb4a8d95b29dEeEc45eD2a5",
+        "pair": "0xB0f83F2B7b8348F5efFBb06677391F1595Fc8523",
+        "symbol": "OKS",
+        "group": "recent",
+        "pairIndex": 27513,
+        "liquidityOkb": 0.156,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xe8119eEbd2B47CfA6EaF266c74eF7857255DD447",
+        "pair": "0x0774A77462105635Ce02a2C9Df15C2f30f107860",
+        "symbol": "W23",
+        "group": "recent",
+        "pairIndex": 20111,
+        "liquidityOkb": 0.1338,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0xF6DFFb4C478981bF08E69bee85cAe1365EE64761",
+        "pair": "0x8E68f0D528A03e3a82820Bb788Fe1830867e955C",
+        "symbol": "l13",
+        "group": "recent",
+        "pairIndex": 25731,
+        "liquidityOkb": 0.1055,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0x8236D5F99DCD18DC8A4F3AE666f5BE5c2b2B0B18",
+        "pair": "0xA51C9c036d4F89B372edD039860425B1E971E4E2",
+        "symbol": "TCCC",
+        "group": "recent",
+        "pairIndex": 21078,
+        "liquidityOkb": 0.0999,
+        "facts": 174,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax 5-15%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xF009de0d367143567c0a8E987C25034040f44f5e",
+        "pair": "0xD0F4F68AC9A20D04361388Df34ED37b392178820",
+        "symbol": "l07",
+        "group": "recent",
+        "pairIndex": 25717,
+        "liquidityOkb": 0.0984,
+        "facts": 166,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setTrading(bool)"
+        ]
+      },
+      {
+        "token": "0x9239497951EABB0D3Bf33F0C63622AC215ab6083",
+        "pair": "0x41382a03Ef2B73cf7A877684545F17295b7Ef099",
+        "symbol": "BTCV",
+        "group": "recent",
+        "pairIndex": 11088,
+        "liquidityOkb": 0.0928,
+        "facts": 166,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xf0B9BC1b7C04F6cD9826f305C97BE45547Be7cc0",
+        "pair": "0x86Ef97c1211cb6df635C254B65760276B0b4c2D9",
+        "symbol": "O-8",
+        "group": "recent",
+        "pairIndex": 27479,
+        "liquidityOkb": 0.0828,
+        "facts": 190,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xd7507850d532889dC12257aebA176002bba604cc",
+        "pair": "0xc00507c8E6fc35e569F4Ff89f5006EC74297B4B5",
+        "symbol": "BEPE",
+        "group": "recent",
+        "pairIndex": 24751,
+        "liquidityOkb": 0.0698,
+        "facts": 254,
+        "eoa": "EOA cannot buy",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax >=50%/unmeasurable, owner active, upgradeable, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": []
+      },
+      {
+        "token": "0xF00eE36930Cc0E2771B459Ed198b36D39B81962B",
+        "pair": "0x02358f99dAD4DF5b530DE766D05601C8f165E2c5",
+        "symbol": "BIAO",
+        "group": "recent",
+        "pairIndex": 6540,
+        "liquidityOkb": 0.0612,
+        "facts": 166,
+        "eoa": "EOA buys, cannot sell",
+        "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
+        "reason": "cannot sell (all modes)",
+        "dangerous": [
+          "setSwapAndLiquifyEnabled(bool)"
+        ]
+      }
+    ],
+    "liquidityOkb": {
+      "median": 0.05358056806640294,
+      "total": 11890.1
+    }
+  },
+  "previousRun": {
+    "block": "76868206",
+    "scannerVersion": 4,
+    "commit": "41ece32",
+    "compare": {
+      "common": 800,
+      "onlyPrev": 0,
+      "onlyNew": 0,
+      "dynamicChanged": 202,
+      "staticChanged": 306,
+      "buyabilityChanged": 0,
+      "cannotSellToSells": 182,
+      "cannotSellToSellsFlap": 5,
+      "sellsToCannotSell": 1,
+      "cannotBuyToBuyable": 0,
+      "buyableToCannotBuy": 0,
+      "flips": {
+        "permissive": {
+          "toAllowed": 146,
+          "toBlocked": 1,
+          "reasonChanged": 36
+        },
+        "balanced": {
+          "toAllowed": 0,
+          "toBlocked": 215,
+          "reasonChanged": 183
+        },
+        "strict": {
+          "toAllowed": 2,
+          "toBlocked": 0,
+          "reasonChanged": 389
+        }
+      },
+      "examples": [
+        {
+          "token": "0xdA7DB9353a4eDD54725bAEa1f58bed6754B56D6D",
+          "symbol": "OKF",
+          "from": 46,
+          "to": 171
+        },
+        {
+          "token": "0x712D513daf3CB971f7Be79BAcA490C472E400000",
+          "symbol": "XDOG0",
+          "from": 166,
+          "to": 167
+        },
+        {
+          "token": "0x2a6012A105A5A2AE37d5fFA053b2ECB394bbE0BA",
+          "symbol": "XOKKING",
+          "from": 174,
+          "to": 169
+        },
+        {
+          "token": "0x95b3a5Db922c3d2D16c72965ADB9F4410B04aa0d",
+          "symbol": "KG",
+          "from": 38,
+          "to": 161
+        },
+        {
+          "token": "0x643b96665C5c5823C77d90633BaC750F6799D06d",
+          "symbol": "ttt",
+          "from": 38,
+          "to": 167
+        },
+        {
+          "token": "0x85536122fC622B3EACB42E0bF44ae4523a88675c",
+          "symbol": "Dex",
+          "from": 38,
+          "to": 161
+        },
+        {
+          "token": "0x8A3f7409CfA17418e764B887eCa753BaeE16a965",
+          "symbol": "MOUSESHIT",
+          "from": 38,
+          "to": 161
+        },
+        {
+          "token": "0xd83d61f8e8c462d9aD5B917C7F4F68fA36Acb6aA",
+          "symbol": "burn",
+          "from": 46,
+          "to": 169
+        }
+      ]
+    }
+  }
+}

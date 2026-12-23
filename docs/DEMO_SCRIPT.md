@@ -28,7 +28,7 @@ watch muted.
   - Fork: the same `cast send` with `--rpc-url http://127.0.0.1:8549 --from <anvil #3> --unlocked`; show the
     terminal: `status 0 (failed)`, then `cast call` of the same buy prints the `Blocked` revert, and the buyer's
     token balance is 0.
-- **Census numbers (scene 2):** from [docs/CENSUS.md](CENSUS.md), block 76,875,879, final router: 12.4% of 740
+- **Census numbers (scene 2):** from [docs/CENSUS-2026-11.md](CENSUS-2026-11.md), block 76,875,879, final router: 12.4% of 740
   buyable live tokens (about 1 in 8) fail the exit proof even in permissive mode; 6.6% cannot be sold at all; a plain
   wallet through PotatoSwap's router agrees on 44 of the 49 unsellable ones. Don't use the old 31.1%: it came from a
   router bug, since fixed, and the census documents the correction.

@@ -50,6 +50,7 @@ const ANVIL_ADDR_2 = getAddress('0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC');
 const BEM_BALANCE_SLOT = 5n;
 const PROBE_FROM = getAddress('0x00000000000000000000000000000000c3a5e000');
 const CALL_GAS = 10_000_000n;
+const CALL_GAS_MAX = 30_000_000n; // retried with this when a token burns through CALL_GAS (it is not an RPC failure)
 const MODES = { strict: 0, balanced: 1, permissive: 2 };
 
 export const ROUTER_ABI = parseAbi([
@@ -379,10 +380,11 @@ async function inspectToken(fork, router, t) {
   const cap = parseEther('0.001');
   const amountIn = reserve / 100n < cap ? reserve / 100n : cap;
   const data = encodeFunctionData({ abi: ROUTER_ABI, functionName: 'inspect', args: [FACTORY, WOKB, amountIn, t.token, MODES.permissive] });
+  let gas = CALL_GAS;
   for (let attempt = 0; attempt < 6; attempt++) {
     let e;
     try {
-      await fork.call({ account: PROBE_FROM, to: router, data, value: amountIn, gas: CALL_GAS,
+      await fork.call({ account: PROBE_FROM, to: router, data, value: amountIn, gas,
         stateOverride: [{ address: PROBE_FROM, balance: amountIn + parseEther('1') }] });
       return { amountIn: amountIn.toString(), kind: 'noRevert' };
     } catch (err) { e = err; }
@@ -400,6 +402,7 @@ async function inspectToken(fork, router, t) {
       }
     }
     const txt = errText(e);
+    if (/out ?of ?gas/i.test(txt) && gas < CALL_GAS_MAX) { gas = CALL_GAS_MAX; continue; }
     if (/execution reverted|revert/i.test(txt) && !/fork|fetch|error sending|timeout|429|403|connect/i.test(txt)) {
       return { amountIn: amountIn.toString(), kind: 'revert', error: 'EmptyRevert' };
     }

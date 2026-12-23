@@ -4,10 +4,10 @@
 in the same transaction, and lets a TapeOut circuit decide whether the buy goes through. If the circuit says no, the
 transaction reverts: the buy amount and fee are never taken, and only the gas of the reverted transaction is spent.
 
-> **Why it matters, measured:** we ran ExitProof's own router and circuit on a mainnet fork against 740 buyable live
-> PotatoSwap tokens. **12.4% (about 1 in 8) fail the exit proof even in the most permissive mode**: 6.6% cannot be sold
+> **Why it matters, measured:** we ran ExitProof's own router and circuit on a mainnet fork against 741 buyable live
+> PotatoSwap tokens. **12.0% (about 1 in 8) fail the exit proof even in the most permissive mode**: 6.6% cannot be sold
 > back at all, and the rest carry a tax of 15% or more. A plain wallet selling through PotatoSwap's own router confirms
-> 44 of the 49 unsellable ones. Method and sample: [Token Safety Census](#token-safety-census) · [docs/CENSUS.md](docs/CENSUS.md).
+> 43 of the 49 unsellable ones. Method and sample: [Token Safety Census](#token-safety-census) · [docs/CENSUS.md](docs/CENSUS.md).
 
 **English** · [Türkçe özet](#türkçe-özet)
 
@@ -225,24 +225,29 @@ do), refuses mainnet without `CONFIRM_MAINNET=yes`, and takes the key only from 
 [docs/CENSUS.md](docs/CENSUS.md) applies ExitProof itself (the real router's `inspect` with the real taped-out circuit,
 on a fork of mainnet, plus the static scanner) to a sample of live PotatoSwap WOKB pools, and cross-checks every
 "cannot sell" and "cannot buy" result with a plain wallet. See it for the latest run; the file states the block, the
-sample and the method. The current run (block 76,875,879, the final router, scanner v10) found:
+sample and the method. The current run (2026-12-22, block 79,193,352, the final router, scanner v10) found:
 
-- 953 live WOKB pools out of 26,996 WOKB pairs; 96.5% of the pairs hold less than 0.01 OKB (never funded, drained or rugged);
-- of 740 buyable tokens in an 800-token sample, **12.4% are blocked even in permissive mode**, about 1 in 8: **6.6%
-  cannot be sold back at all** (reason 1), and the rest carry a sell tax (5.1%) or buy tax (4.7%) of 15% or more;
-- a plain wallet selling through PotatoSwap's own router agrees on 44 of the 49 "cannot sell" tokens (one more could
+- 960 live WOKB pools out of 43,538 WOKB pairs; 97.8% of the pairs hold less than 0.01 OKB (never funded, drained or rugged);
+- of 741 buyable tokens in an 800-token sample, **12.0% are blocked even in permissive mode**, about 1 in 8: **6.6%
+  cannot be sold back at all** (reason 1), and the rest carry a sell tax (4.6%) or buy tax (4.7%) of 15% or more;
+- a plain wallet selling through PotatoSwap's own router agrees on 43 of the 49 "cannot sell" tokens (two more could
   not even be bought). The 4 that differ are deliberate ExitProof blocks: tokens that skim or zero the hop to the
   buyer, and one that refuses a `transferFrom` sale by any spender but PotatoSwap's router;
-- **79.5%** are flagged by the scanner's conservative heuristics as having an active owner with dangerous switches.
+- **79.2%** are flagged by the scanner's conservative heuristics as having an active owner with dangerous switches.
   That is a capability flag from rules that also hold back honest tokens, not a finding of malice;
-- ExitProof would allow 87.6% in permissive, 20.5% in balanced and 11.6% in strict mode;
-- 60 more tokens could not be bought through ExitProof at all; none of the 58 checked could be bought by a plain wallet either.
+- ExitProof would allow 88.0% in permissive, 20.8% in balanced and 11.6% in strict mode;
+- 59 more tokens could not be bought through ExitProof at all; none of the 57 checked could be bought by a plain wallet either.
+
+**What changed since November.** Almost nothing in the live market. The previous census
+([docs/CENSUS-2026-11.md](docs/CENSUS-2026-11.md), block 76,875,879) found 12.4% blocked and 6.6% unsellable. Of the 715
+tokens checked both times, none went from unsellable to sellable or back. In those 27 days PotatoSwap gained 16,542
+WOKB pairs, but 16,537 of them were empty launchpad pairs at the snapshot, and only 4 were live pools.
 
 **Correction.** The first census (block 76,868,206) reported 31.1% "cannot sell". That was wrong: the router of that
 time priced its sell-back on pool reserves read before the token transfer, so tax tokens that swap their collected
 tax inside the sale (182 of them, not only Flap's) failed the pool's check and were counted as honeypots, and that
 census's wallet cross-check had the same flaw. The final router reads the reserves after the transfer, as
-PotatoSwap's router does; docs/CENSUS.md documents the correction token by token.
+PotatoSwap's router does; [docs/CENSUS-2026-11.md](docs/CENSUS-2026-11.md) documents the correction token by token.
 
 ## Security review history
 

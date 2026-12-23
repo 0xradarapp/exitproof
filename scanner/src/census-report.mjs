@@ -341,21 +341,24 @@ export function renderMarkdown(a, meta, extra = {}) {
   if (extra.compare) {
     const C = extra.compare;
     const pm = extra.prevMeta;
-    L.push('## v1 \u2192 v2 router');
+    const sameRouter = extra.compareKind === 'time'; // same router, later block: a drift over time, not a router fix
+    const [A, B] = sameRouter ? ['previous', 'now'] : ['v1', 'v2'];
+    L.push(sameRouter ? '## Change since the previous census' : '## v1 \u2192 v2 router');
     L.push('');
-    L.push(`The first census (commit ${extra.prevCommit ?? '41ece32'}, block ${pm?.block}, scanner v${pm?.scannerVersion}) ran the v1 router. This one runs the final router (measured delivery, sell-side \`transferFrom\` from a code-less holder, post-transfer reserve read in the probe swap, eval backstop, registry keyed by token) and scanner v${a.scannerVersions?.join(', v') || meta?.scannerVersion}, at a later block, with the same sampling method and seed.`);
+    if (sameRouter) L.push(`The previous census (commit ${extra.prevCommit ?? '?'}, block ${pm?.block}, ${pm?.blockTime}) used the same router, the same sampling method and the same seed. The differences below come from the chain moving on: owners changing tokens, pools filling or draining, and new launches entering the sample.`);
+    else L.push(`The first census (commit ${extra.prevCommit ?? '41ece32'}, block ${pm?.block}, scanner v${pm?.scannerVersion}) ran the v1 router. This one runs the final router (measured delivery, sell-side \`transferFrom\` from a code-less holder, post-transfer reserve read in the probe swap, eval backstop, registry keyed by token) and scanner v${a.scannerVersions?.join(', v') || meta?.scannerVersion}, at a later block, with the same sampling method and seed.`);
     L.push('');
     L.push(`${C.common} tokens were classified in both runs` + (C.onlyPrev || C.onlyNew
-      ? ` (${C.onlyPrev} only in v1, ${C.onlyNew} only in v2: the newest-600 window moved or pools crossed the dust line).`
+      ? ` (${C.onlyPrev} only in ${sameRouter ? 'the previous one' : 'v1'}, ${C.onlyNew} only in ${sameRouter ? 'this one' : 'v2'}: ${sameRouter ? 'the random draw of older pools changed with the pool list, ' : ''}the newest-600 window moved or pools crossed the dust line).`
       : ' (the same 800 tokens: no pair was created and no pool crossed the dust line between the two blocks).'));
     L.push('');
     L.push('| change on the common tokens | count |');
     L.push('|---|---|');
-    L.push(`| cannot sell (v1) \u2192 sells (v2) | ${C.cannotSellToSells} (${C.cannotSellToSellsFlap} of them Flap \`\u20267777\` tokens) |`);
-    L.push(`| sells (v1) \u2192 cannot sell (v2) | ${C.sellsToCannotSell} |`);
-    L.push(`| cannot buy (v1) \u2192 buyable (v2) / buyable \u2192 cannot buy | ${C.cannotBuyToBuyable} / ${C.buyableToCannotBuy} |`);
+    L.push(`| cannot sell (${A}) \u2192 sells (${B}) | ${C.cannotSellToSells} (${C.cannotSellToSellsFlap} of them Flap \`\u20267777\` tokens) |`);
+    L.push(`| sells (${A}) \u2192 cannot sell (${B}) | ${C.sellsToCannotSell} |`);
+    L.push(`| cannot buy (${A}) \u2192 buyable (${B}) / buyable \u2192 cannot buy | ${C.cannotBuyToBuyable} / ${C.buyableToCannotBuy} |`);
     L.push(`| dynamic facts changed (sellOk, buy/sell tax buckets) | ${C.dynamicChanged} |`);
-    L.push(`| static facts changed (owner, upgradeable, danger: scanner v${pm?.scannerVersion} \u2192 v${a.scannerVersions?.join(', v') || meta?.scannerVersion}) | ${C.staticChanged} |`);
+    L.push(`| static facts changed (owner, upgradeable, danger${sameRouter ? '; scanner' : `: scanner v${pm?.scannerVersion} \u2192`} v${a.scannerVersions?.join(', v') || meta?.scannerVersion}) | ${C.staticChanged} |`);
     for (const m of MODES) L.push(`| ${m}: blocked \u2192 allowed / allowed \u2192 blocked / other block reason | ${C.flips[m].toAllowed} / ${C.flips[m].toBlocked} / ${C.flips[m].reasonChanged} |`);
     L.push('');
     for (const n of extra.compareNotes ?? []) { L.push(n); L.push(''); }
@@ -400,7 +403,8 @@ export function renderMarkdown(a, meta, extra = {}) {
   L.push(`N=${meta?.N} M=${meta?.M} SEED=${meta?.seed} node scanner/src/census.mjs   # writes docs/census-raw.jsonl (resumable)`);
   L.push('RESCAN=1 node scanner/src/census.mjs                 # optional: re-scan rows with the current scanner, re-run the wallet check');
   L.push('node scanner/src/census-report.mjs                    # writes docs/CENSUS.md, docs/census.json, docs/census.svg');
-  L.push('git show 41ece32:docs/census-raw.jsonl > v1.jsonl && CENSUS_PREV=v1.jsonl node scanner/src/census-report.mjs   # + v1 comparison');
+  if (extra.compareKind === 'time') L.push(`CENSUS_COMPARE_KIND=time CENSUS_PREV=${extra.prevFile} CENSUS_PREV_COMMIT=${extra.prevCommit} node scanner/src/census-report.mjs   # + comparison with the previous census`);
+  else L.push('git show 41ece32:docs/census-raw.jsonl > v1.jsonl && CENSUS_PREV=v1.jsonl node scanner/src/census-report.mjs   # + v1 comparison');
   L.push('```');
   L.push('');
   L.push(`Re-running at block ${meta?.block} needs an archive-capable upstream for the fork; a fresh run uses the latest block. Raw per-token rows: \`docs/census-raw.jsonl\`${extra.rawGz ? '.gz' : ''}.`);
@@ -426,6 +430,7 @@ function main() {
   const compareNotes = (process.env.CENSUS_COMPARE_NOTES || '').split('||').map((x) => x.trim()).filter(Boolean);
   fs.writeFileSync(path.join(outDir, 'CENSUS.md'), renderMarkdown(a, meta, {
     notes, rawGz, compare, prevMeta, compareNotes, prevCommit: process.env.CENSUS_PREV_COMMIT,
+    compareKind: process.env.CENSUS_COMPARE_KIND, prevFile: process.env.CENSUS_PREV,
   }));
   fs.writeFileSync(path.join(outDir, 'census.svg'), renderSvg(a, meta));
   const { sample, ...metaLite } = meta;

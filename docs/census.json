@@ -2,9 +2,9 @@
   "meta": {
     "type": "meta",
     "version": 1,
-    "block": "76875879",
-    "blockTimestamp": 1795644915,
-    "blockTime": "2026-11-25T22:15:15.000Z",
+    "block": "79193352",
+    "blockTimestamp": 1797962388,
+    "blockTime": "2026-12-22T17:59:48.000Z",
     "chainId": 196,
     "upstream": "https://rpc.xlayer.tech",
     "factory": "0x630DB8E822805c82Ca40a54daE02dd5aC31f7fcF",
@@ -16,143 +16,127 @@
     "dustOkb": 0.01,
     "amountInRule": "min(0.001 OKB, 1% of WOKB reserve)",
     "inspectMode": "permissive",
-    "scannerVersion": 5,
-    "startedAt": "2026-11-25T22:26:00.571Z",
+    "scannerVersion": 10,
+    "startedAt": "2026-12-22T18:14:01.008Z",
     "routerArtifact": {
-      "commit": "bf3588ef9165fd555ae99d76dd99ace8ef25c7fc",
+      "commit": null,
       "bytecodeKeccak": "0x55e89626314fb08fb3735f2a7750e60549e62955da305f85cb730b6d4562c513",
       "reportFields": 6
     },
     "sample": {
-      "totalPairs": 27534,
-      "wokbPairs": 26996,
+      "totalPairs": 44076,
+      "wokbPairs": 43538,
       "nonWokbPairs": 538,
-      "livePairs": 953,
-      "liveWokbReserve": "28783304499598616890528",
+      "livePairs": 960,
+      "liveWokbReserve": "25507918571173808278434",
       "lastNWindow": 600,
       "recentRange": [
-        3779,
-        27533
+        3865,
+        27546
       ],
-      "olderPool": 353,
+      "olderPool": 360,
       "pickedRecent": 600,
       "pickedOlder": 200,
       "skipped": {
-        "dust": 26043,
-        "empty": 1356,
+        "dust": 42578,
+        "empty": 17893,
         "noReserves": 0,
-        "dustInLastN": 562
+        "dustInLastN": 600
       }
     }
   },
   "runs": [
     {
       "type": "run",
-      "at": "2026-11-25T22:26:00.573Z",
-      "forkHead": "76875887",
+      "at": "2026-12-22T18:14:01.012Z",
+      "forkHead": "79193360",
       "stack": {
-        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+        "processor": "0xBa947eCe2eE8e8d669c31F692723f7d87fD7B309",
         "circuitId": "1",
         "registry": "0xF6168876932289D073567f347121A267095f3DD6",
         "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
         "verified": {
           "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
           "evals": "2048/2048",
-          "at": "2026-11-25T22:20:57.133Z"
+          "at": "2026-12-22T18:05:45.522Z"
         }
       }
     },
     {
       "type": "run",
-      "at": "2026-11-25T23:33:34.916Z",
-      "forkHead": "76875887",
+      "at": "2026-12-22T19:57:45.849Z",
+      "forkHead": "79193360",
       "stack": {
-        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+        "processor": "0xBa947eCe2eE8e8d669c31F692723f7d87fD7B309",
         "circuitId": "1",
         "registry": "0xF6168876932289D073567f347121A267095f3DD6",
         "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
         "verified": {
           "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
           "evals": "2048/2048",
-          "at": "2026-11-25T23:33:24.117Z"
-        }
-      }
-    },
-    {
-      "type": "run",
-      "at": "2026-11-26T01:04:07.318Z",
-      "forkHead": "76875887",
-      "stack": {
-        "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
-        "circuitId": "1",
-        "registry": "0xF6168876932289D073567f347121A267095f3DD6",
-        "router": "0x13D69Cf7d6CE4218F646B759Dcf334D82c023d8e",
-        "verified": {
-          "netlistSha256": "a3d81e06cb23a74fd2bcec5ae8f57b9a50243b801f4ac10904cabe37afdd983b",
-          "evals": "2048/2048",
-          "at": "2026-11-26T01:03:57.356Z"
+          "at": "2026-12-22T19:57:35.756Z"
         }
       }
     }
   ],
   "done": {
     "type": "done",
-    "at": "2026-11-26T01:10:18.191Z",
-    "seconds": 387,
-    "processed": 0,
+    "at": "2026-12-22T20:00:19.267Z",
+    "seconds": 171,
+    "processed": 1,
     "stats": {
-      "report": 0,
+      "report": 1,
       "revert": 0,
       "error": 0
     },
     "proxy": {
-      "requests": 1832,
-      "retries": 3,
+      "requests": 248,
+      "retries": 0,
       "refused": 1
     }
   },
   "summary": {
     "sampled": 800,
-    "measured": 740,
-    "cannotBuy": 60,
+    "measured": 741,
+    "cannotBuy": 59,
     "errors": 0,
     "classified": 800,
     "skipped": {
-      "dust": 26043,
-      "empty": 1356,
+      "dust": 42578,
+      "empty": 17893,
       "noReserves": 0,
-      "dustInLastN": 562
+      "dustInLastN": 600
     },
     "scannerVersions": [
       10
     ],
     "counts": {
       "cannotSell": 49,
-      "sellTaxHigh": 38,
+      "sellTaxHigh": 34,
       "buyTaxHigh": 35,
-      "sellTaxAny": 117,
-      "buyTaxAny": 124,
-      "ownerActive": 654,
-      "ownerGetter": 313,
-      "dangerSetter": 588,
-      "dangerousOwnerSwitches": 588,
-      "listedDangerousSelector": 281,
+      "sellTaxAny": 113,
+      "buyTaxAny": 121,
+      "ownerActive": 655,
+      "ownerGetter": 312,
+      "dangerSetter": 587,
+      "dangerousOwnerSwitches": 587,
+      "listedDangerousSelector": 282,
       "upgradeable": 7,
-      "unknownSelectorPrivileged": 654,
-      "privileged": 654,
+      "unknownSelectorPrivileged": 655,
+      "privileged": 655,
       "circuitMismatch": 0
     },
     "percent": {
       "cannotSell": 6.6,
-      "sellTaxHigh": 5.1,
+      "sellTaxHigh": 4.6,
       "buyTaxHigh": 4.7,
-      "sellTaxAny": 15.8,
-      "buyTaxAny": 16.8,
+      "sellTaxAny": 15.2,
+      "buyTaxAny": 16.3,
       "ownerActive": 88.4,
-      "ownerGetter": 42.3,
-      "dangerSetter": 79.5,
-      "dangerousOwnerSwitches": 79.5,
-      "listedDangerousSelector": 38,
+      "ownerGetter": 42.1,
+      "dangerSetter": 79.2,
+      "dangerousOwnerSwitches": 79.2,
+      "listedDangerousSelector": 38.1,
       "upgradeable": 0.9,
       "unknownSelectorPrivileged": 88.4,
       "privileged": 88.4,
@@ -160,86 +144,86 @@
     },
     "eoa": {
       "cannotSellChecked": 49,
-      "cannotSellEoaAlsoFails": 44,
+      "cannotSellEoaAlsoFails": 43,
       "cannotSellEoaSells": 4,
-      "cannotSellEoaCannotBuy": 1,
-      "cannotBuyChecked": 58,
-      "cannotBuyEoaAlsoFails": 58,
+      "cannotSellEoaCannotBuy": 2,
+      "cannotBuyChecked": 57,
+      "cannotBuyEoaAlsoFails": 57,
       "cannotBuyEoaBuys": 0,
       "cannotBuyEoaBuysCannotSell": 0
     },
     "allowed": {
-      "permissive": 648,
-      "balanced": 152,
+      "permissive": 652,
+      "balanced": 154,
       "strict": 86
     },
     "allowedPct": {
-      "permissive": 87.6,
-      "balanced": 20.5,
+      "permissive": 88,
+      "balanced": 20.8,
       "strict": 11.6
     },
     "unscannedAllowedPct": {
-      "permissive": 87.6,
-      "balanced": 45.3,
+      "permissive": 88,
+      "balanced": 45.9,
       "strict": 0
     },
     "reasons": {
       "permissive": {
-        "0": 648,
+        "0": 652,
         "1": 49,
-        "2": 38,
-        "3": 5,
-        "cannotBuy": 60
+        "2": 34,
+        "3": 6,
+        "cannotBuy": 59
       },
       "balanced": {
-        "0": 152,
+        "0": 154,
         "1": 49,
-        "2": 38,
-        "3": 5,
+        "2": 34,
+        "3": 6,
         "4": 5,
-        "5": 491,
-        "cannotBuy": 60
+        "5": 493,
+        "cannotBuy": 59
       },
       "strict": {
         "0": 86,
         "1": 49,
-        "2": 117,
-        "3": 24,
+        "2": 113,
+        "3": 23,
         "4": 4,
-        "5": 394,
-        "7": 66,
-        "cannotBuy": 60
+        "5": 398,
+        "7": 68,
+        "cannotBuy": 59
       }
     },
     "cannotBuyErrors": {
-      "SwapFailed": 58,
+      "SwapFailed": 57,
       "TooLittle": 2
     },
-    "honeypotLike": 92,
-    "honeypotLikePct": 12.4,
-    "cannotBuyPct": 7.5,
+    "honeypotLike": 89,
+    "honeypotLikePct": 12,
+    "cannotBuyPct": 7.4,
     "byGroup": {
       "recent": {
-        "measured": 547,
-        "cannotBuy": 53,
+        "measured": 544,
+        "cannotBuy": 56,
         "cannotSellPct": 7.7,
-        "cannotBuyPct": 8.8,
-        "permissiveBlockedPct": 14.3,
+        "cannotBuyPct": 9.3,
+        "permissiveBlockedPct": 14.2,
         "allowedPct": {
-          "permissive": 85.7,
+          "permissive": 85.8,
           "balanced": 25.6,
-          "strict": 14.4
+          "strict": 14.5
         }
       },
       "older": {
-        "measured": 193,
-        "cannotBuy": 7,
+        "measured": 197,
+        "cannotBuy": 3,
         "cannotSellPct": 3.6,
-        "cannotBuyPct": 3.5,
-        "permissiveBlockedPct": 7.3,
+        "cannotBuyPct": 1.5,
+        "permissiveBlockedPct": 6.1,
         "allowedPct": {
-          "permissive": 92.7,
-          "balanced": 6.2,
+          "permissive": 93.9,
+          "balanced": 7.6,
           "strict": 3.6
         }
       }
@@ -251,7 +235,7 @@
         "symbol": "XOSK",
         "group": "recent",
         "pairIndex": 22688,
-        "liquidityOkb": 29.4058,
+        "liquidityOkb": 40.3102,
         "facts": 174,
         "eoa": "EOA buys, cannot sell",
         "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax 5-15%, owner active, danger switches",
@@ -266,7 +250,7 @@
         "symbol": "DOG",
         "group": "recent",
         "pairIndex": 6277,
-        "liquidityOkb": 21.0633,
+        "liquidityOkb": 17.9802,
         "facts": 166,
         "eoa": "EOA buys and sells",
         "factsText": "CANNOT SELL, sell tax >=50%/unmeasurable, buy tax <5%, owner active, danger switches",
@@ -535,93 +519,44 @@
       }
     ],
     "liquidityOkb": {
-      "median": 0.05358056806640294,
-      "total": 11890.1
+      "median": 0.0566107715016171,
+      "total": 11345.93
     }
   },
   "previousRun": {
-    "block": "76868206",
-    "scannerVersion": 4,
-    "commit": "41ece32",
+    "block": "76875879",
+    "scannerVersion": 5,
+    "commit": "b9668bc",
     "compare": {
-      "common": 800,
-      "onlyPrev": 0,
-      "onlyNew": 0,
-      "dynamicChanged": 202,
-      "staticChanged": 306,
+      "common": 715,
+      "onlyPrev": 85,
+      "onlyNew": 85,
+      "dynamicChanged": 3,
+      "staticChanged": 0,
       "buyabilityChanged": 0,
-      "cannotSellToSells": 182,
-      "cannotSellToSellsFlap": 5,
-      "sellsToCannotSell": 1,
+      "cannotSellToSells": 0,
+      "cannotSellToSellsFlap": 0,
+      "sellsToCannotSell": 0,
       "cannotBuyToBuyable": 0,
       "buyableToCannotBuy": 0,
       "flips": {
         "permissive": {
-          "toAllowed": 146,
-          "toBlocked": 1,
-          "reasonChanged": 36
+          "toAllowed": 0,
+          "toBlocked": 0,
+          "reasonChanged": 0
         },
         "balanced": {
           "toAllowed": 0,
-          "toBlocked": 215,
-          "reasonChanged": 183
+          "toBlocked": 0,
+          "reasonChanged": 0
         },
         "strict": {
-          "toAllowed": 2,
+          "toAllowed": 0,
           "toBlocked": 0,
-          "reasonChanged": 389
+          "reasonChanged": 3
         }
       },
-      "examples": [
-        {
-          "token": "0xdA7DB9353a4eDD54725bAEa1f58bed6754B56D6D",
-          "symbol": "OKF",
-          "from": 46,
-          "to": 171
-        },
-        {
-          "token": "0x712D513daf3CB971f7Be79BAcA490C472E400000",
-          "symbol": "XDOG0",
-          "from": 166,
-          "to": 167
-        },
-        {
-          "token": "0x2a6012A105A5A2AE37d5fFA053b2ECB394bbE0BA",
-          "symbol": "XOKKING",
-          "from": 174,
-          "to": 169
-        },
-        {
-          "token": "0x95b3a5Db922c3d2D16c72965ADB9F4410B04aa0d",
-          "symbol": "KG",
-          "from": 38,
-          "to": 161
-        },
-        {
-          "token": "0x643b96665C5c5823C77d90633BaC750F6799D06d",
-          "symbol": "ttt",
-          "from": 38,
-          "to": 167
-        },
-        {
-          "token": "0x85536122fC622B3EACB42E0bF44ae4523a88675c",
-          "symbol": "Dex",
-          "from": 38,
-          "to": 161
-        },
-        {
-          "token": "0x8A3f7409CfA17418e764B887eCa753BaeE16a965",
-          "symbol": "MOUSESHIT",
-          "from": 38,
-          "to": 161
-        },
-        {
-          "token": "0xd83d61f8e8c462d9aD5B917C7F4F68fA36Acb6aA",
-          "symbol": "burn",
-          "from": 46,
-          "to": 169
-        }
-      ]
+      "examples": []
     }
   }
 }
