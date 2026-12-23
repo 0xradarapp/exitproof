@@ -69,7 +69,7 @@
         "router": "0x14f95d99d25af10a2f617BcB088828686E45103a",
         "registry": "0x8dBcA53908240B3c91017e2A9A93d717417Bd830",
         "from": 76901134,
-        "cursor": 76995023,
+        "cursor": 79232973,
         "tokens": {
           "0x7e97d98e5103da0f28c03e92a545ddffed277777": 1,
           "0xf47f3a7a8b4706cd5826617b2bb8aec5c8096e3c": 1,
@@ -1074,11 +1074,61 @@
           "0x8ecbd6251770a72f5f5f6456c26c135c19523135": 1,
           "0x25751123dd2ac90cde020f3f4129ce5e67cb7c66": 1,
           "0x5a77f1443d16ee5761d310e38b62f77f726bc71c": 1,
-          "0x4d87750a795b0ae310a24349fa9108585100a90e": 1
+          "0x4d87750a795b0ae310a24349fa9108585100a90e": 1,
+          "0x1d855cfcf9ab14934481d2c7fc288ddb045d1361": 1,
+          "0x1cf15ea583e88564e1aeb107c247074cdee73d67": 1,
+          "0x443158a3246054c468a78099119290cf995483f9": 1,
+          "0xf86cc5595d974f8963a4992a9284cd9671507777": 1,
+          "0x541f534e51507f2012b63a081856c59c3d0bb03f": 0
         },
         "buys": 4,
         "okb": "20000000000000000",
         "recent": [
+          {
+            "k": "att",
+            "b": 79224522,
+            "token": "0x541F534e51507f2012B63A081856C59c3D0BB03f",
+            "bits": []
+          },
+          {
+            "k": "att",
+            "b": 77992791,
+            "token": "0xf86cC5595d974f8963a4992A9284cd9671507777",
+            "bits": [
+              "privileged",
+              "dangerSetter"
+            ]
+          },
+          {
+            "k": "att",
+            "b": 77373412,
+            "token": "0x443158A3246054c468a78099119290Cf995483f9",
+            "bits": [
+              "privileged",
+              "dangerSetter",
+              "ownerCanTrap"
+            ]
+          },
+          {
+            "k": "att",
+            "b": 77201180,
+            "token": "0x1CF15Ea583E88564E1AEB107c247074cDEe73d67",
+            "bits": [
+              "privileged",
+              "dangerSetter",
+              "ownerCanTrap"
+            ]
+          },
+          {
+            "k": "att",
+            "b": 77114885,
+            "token": "0x1d855cFCf9Ab14934481d2C7Fc288dDb045D1361",
+            "bits": [
+              "privileged",
+              "dangerSetter",
+              "ownerCanTrap"
+            ]
+          },
           {
             "k": "buy",
             "b": 76994997,
@@ -1115,52 +1165,6 @@
             "k": "att",
             "b": 76918760,
             "token": "0x4D87750a795b0Ae310A24349fA9108585100A90e",
-            "bits": [
-              "privileged",
-              "dangerSetter"
-            ]
-          },
-          {
-            "k": "att",
-            "b": 76918711,
-            "token": "0x5A77f1443D16ee5761d310e38b62f77f726bC71c",
-            "bits": [
-              "privileged",
-              "dangerSetter"
-            ]
-          },
-          {
-            "k": "att",
-            "b": 76918675,
-            "token": "0x25751123dD2ac90cDe020f3f4129ce5e67cB7c66",
-            "bits": [
-              "privileged",
-              "dangerSetter"
-            ]
-          },
-          {
-            "k": "att",
-            "b": 76918642,
-            "token": "0x8ecbd6251770A72f5f5F6456C26c135C19523135",
-            "bits": [
-              "privileged",
-              "dangerSetter",
-              "ownerCanTrap"
-            ]
-          },
-          {
-            "k": "att",
-            "b": 76918610,
-            "token": "0x0cc24c51BF89c00c5afFBfCf5E856C25ecBdb48e",
-            "bits": [
-              "privileged",
-              "dangerSetter"
-            ]
-          },
-          {
-            "k": "att",
-            "b": 76918568,
-            "token": "0xC52E9e3142Be4D2E57A8A80F47902B8eA82a1cfa",
             "bits": [
               "privileged",
               "dangerSetter"
